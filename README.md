@@ -104,6 +104,14 @@ sudo systemctl enable --now graph-server
 
 ## Build & Flash
 
+Flashen per OTA (Standardweg, aus jedem Verzeichnis):
+
+```bash
+cd ~/programming/ESP32/ESPhome/ha_7zoll_disp && esphome run ha_7zoll_disp.yaml --device 192.168.1.65
+```
+
+Weitere Befehle:
+
 ```bash
 esphome compile ha_7zoll_disp.yaml                                        # compile only
 esphome run ha_7zoll_disp.yaml                                            # compile + OTA upload

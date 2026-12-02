@@ -56,6 +56,7 @@ Everything lives in a single file: **`ha_7zoll_disp.yaml`**
 - Ladeplan-Button (y=175, 516×80): `charge_60perc_7`, checkable, toggelt `script.evcc_ladeplan_morgen`/`loeschen`
 - PV-Start-Button (y=270, 516×80): `charge_PV_Start`, checkable=false, ruft `script.evcc_minpv_aktivieren`
   - Wird grün wenn evcc_mode == "minpv" (via Sensor, nicht via Klick)
+- Di–Do-Ladeplan (y=365, h=80): `btn_plan_di_do` (x=20, w=384) toggelt `input_boolean.ladeplan_di_do_45` (grün = an); rechts angedockt `btn_klima_di_do` (x=416, w=120, Spalte von „Aus“) toggelt `input_boolean.vorklimatisierung_di_do_07_20` (amber = an), ist **disabled/ausgegraut, solange der Ladeplan aus ist**. Grauer Steg dazwischen zeigt die Abhängigkeit. Zustände via binary_sensor `ha_ladeplan_di_do` / `ha_vorklima_di_do`. Logik liegt in der HA-Automation `evcc_ladeplan_di_do_45_setzen`
 - Horizontale Fill-Bars als separate obj-Widgets nach den Buttons:
   - Oben: Ladeleistungs-Balken (dunkelgrün, 0x0D5C2A), max 11kW → 516px
   - Gelbe 1-Phasen-Markierung bei x=189 (3.6kW)
